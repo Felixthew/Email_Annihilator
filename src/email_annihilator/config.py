@@ -11,7 +11,7 @@ class Settings:
 
     # Gmail behaviour
     trigger_label: str = "Label_5007763253467252103"
-    topic: str = "projects/email-endeavor/topics/gmail-push"
+    topic: str = "projects/termailnator-app/topics/gmail-push"
     recipient: str = "watt.f@northeastern.edu"
 
     # Gemini

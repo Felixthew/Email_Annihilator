@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A personal Gmail summarizer running as a FastAPI service on Google Cloud (GCP project `email-endeavor`). It reads recent INBOX mail, summarizes it with Gemini (`gemini-2.5-flash`), and emails an HTML digest to a hardcoded address. There are two triggers: a daily scheduled run, and an on-demand run when an email lands under a custom Gmail trigger label.
+A personal Gmail summarizer running as a FastAPI service on Google Cloud (GCP project `termailnator-app`; the old `email-endeavor` project has billing disabled). It reads recent INBOX mail, summarizes it with Gemini (`gemini-2.5-flash`), and emails an HTML digest to a hardcoded address. There are two triggers: a daily scheduled run, and an on-demand run when an email lands under a custom Gmail trigger label.
 
 ## Commands
 
@@ -29,7 +29,7 @@ Deployment settings (paths, label, topic, recipient, Gemini model, prompt) live 
 - `POST /trigger/email`: the Pub/Sub push endpoint. It decodes `historyId` from the Pub/Sub envelope, lists Gmail history since the cursor stored in Firestore, parses configs from the newest message under the trigger label, then runs. It always returns 200, even on errors, so Pub/Sub does not retry.
 - `POST /trigger/watch`: re-registers the Gmail watch.
 
-**On-demand flow:** `GmailClient.register_watch()` points Gmail push notifications at the Pub/Sub topic `projects/email-endeavor/topics/gmail-push`, filtered to `Settings.trigger_label`. Label-filtered watches are buggy, so it registers an EXCLUDE watch on all system labels first and an INCLUDE watch on the trigger label second. Gmail watches expire, so they must be re-registered periodically.
+**On-demand flow:** `GmailClient.register_watch()` points Gmail push notifications at the Pub/Sub topic `projects/termailnator-app/topics/gmail-push`, filtered to `Settings.trigger_label`. Label-filtered watches are buggy, so it registers an EXCLUDE watch on all system labels first and an INCLUDE watch on the trigger label second. Gmail watches expire, so they must be re-registered periodically.
 
 **History cursor (`store.py`):** Firestore stores the last history ID in `gmail_data/historyID.last_history_id`. `update_historyID` always advances the cursor in `finally`, even when the history fetch fails. The first call only initializes the cursor and does not run a summary.
 
