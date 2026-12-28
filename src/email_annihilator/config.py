@@ -16,5 +16,5 @@ class Settings:
 
     # Gemini
     gemini_key_path: str = "secrets/gemini_api_key/gemini_api_key.txt"
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-flash-latest"
     prompt_path: str = "prompts/v2.txt"
