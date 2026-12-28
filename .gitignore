@@ -5,3 +5,13 @@ __pycache__/
 *.egg-info/
 REFACTOR_PLAN.md
 ROADMAP.md
+
+# Terraform
+infra/.terraform/
+infra/.build/
+*.tfstate
+*.tfstate.*
+infra/terraform.tfvars
+# Saved plans: binary, go stale, and embed variable values (billing account id)
+infra/tfplan
+*.tfplan

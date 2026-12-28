@@ -15,7 +15,7 @@ pip install -e .                                   # installs the package + requ
 uvicorn email_annihilator.main:app --port 8080     # run the service
 python -m email_annihilator.main                   # one-off 24h summary, no server
 python -m email_annihilator.gmail                  # (re)register the Gmail push watch
-docker build -t email-annihilator .
+make help                                          # manual deploy targets (release = Cloud Build push + Cloud Run deploy)
 ```
 
 Code lives in `src/email_annihilator/`; `pyproject.toml` reads dependencies from `requirements.txt`. The Dockerfile does not install the package and still uses `--app-dir src`. Run everything from the repo root. All file paths (`secrets/...`, `prompts/...`) are relative.
@@ -49,4 +49,4 @@ Deployment settings (paths, label, topic, recipient, Gemini model, prompt) live 
 - `secrets/credentials.json`: OAuth client, used only for the local auth flow
 - `secrets/gemini_api_key/gemini_api_key.txt`
 
-The image does not contain them, so in Cloud Run they must be supplied at those paths, presumably as mounted secret volumes given the per-secret subdirectories [unverified].
+The image does not contain them. Cloud Run mounts the Secret Manager secrets `GMAIL_TOKEN` and `GEMINI_API_KEY` as files at the first and third paths (see `make deploy`). After refreshing the token locally, `make update-token` uploads it and forces a new revision.
