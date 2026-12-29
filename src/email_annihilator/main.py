@@ -14,7 +14,7 @@ settings = Settings()
 
 def build_gmail() -> GmailClient:
     service = build_service(settings.token_path, settings.credentials_path, settings.local_auth)
-    return GmailClient(service, settings.trigger_label, settings.topic, settings.recipient)
+    return GmailClient(service, settings.trigger_label, settings.summary_label, settings.topic, settings.recipient)
 
 def build_store() -> HistoryStore:
     return HistoryStore(firestore.Client())

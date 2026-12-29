@@ -36,28 +36,32 @@ class Email:
 
 
 class GmailClient:
-    def __init__(self, service, trigger_label: str, topic: str, recipient: str):
+    def __init__(self, service, trigger_label: str, summary_label: str, topic: str, recipient: str):
         """
         :param service: an authenticated gmail API service, see build_service
         :param trigger_label: id of the label that on-demand trigger emails land under
+        :param summary_label: name of the label whose emails get summarized
         :param topic: the pub/sub topic gmail pushes notifications to
         :param recipient: address the summary is sent to
         """
         self.service = service
         self.trigger_label = trigger_label
+        self.summary_label = summary_label
         self.topic = topic
         self.recipient = recipient
 
     def fetch_recent(self, hours: int) -> list[Email]:
         """
-        Fetches inbox emails from the last n hours
+        Fetches emails under the summary label from the last n hours
         :param hours: how far back to look
         :return: the emails, empty if there are none or the gmail API call failed
+        :raises ValueError: if no label is named summary_label
         """
         try:
             labels = self.service.users().labels().list(userId="me").execute()
-            inbox_label_name = "INBOX"
-            label_id = next((label["id"] for label in labels["labels"] if label["name"].upper() == inbox_label_name), None)
+            label_id = next((label["id"] for label in labels["labels"] if label["name"] == self.summary_label), None)
+            if label_id is None:
+                raise ValueError(f"No Gmail label named {self.summary_label!r}")
             results = self._fetch_mail(label_id, hours)
 
             emails = []
@@ -259,4 +263,4 @@ def get_time_sent(email_data):
 if __name__ == "__main__":
     settings = Settings()
     service = build_service(settings.token_path, settings.credentials_path, settings.local_auth)
-    GmailClient(service, settings.trigger_label, settings.topic, settings.recipient).register_watch()
+    GmailClient(service, settings.trigger_label, settings.summary_label, settings.topic, settings.recipient).register_watch()

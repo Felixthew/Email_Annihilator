@@ -10,7 +10,8 @@ class Settings:
     local_auth: bool = False  # True: open a browser OAuth flow when the token is invalid
 
     # Gmail behaviour
-    trigger_label: str = "Label_5007763253467252103"
+    trigger_label: str = "Label_7911094080991588454"  # "sumarize-trigger" in the termailnator inbox
+    summary_label: str = "forwarded-inbox"  # label NAME the summary reads; Gmail filters put forwarded mail here
     topic: str = "projects/termailnator-app/topics/gmail-push"
     recipient: str = "watt.f@northeastern.edu"
 

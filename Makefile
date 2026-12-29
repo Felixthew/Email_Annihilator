@@ -1,13 +1,21 @@
 # Manual deploy from a laptop. Run `make help` for the list.
-PROJECT := email-endeavor
+PROJECT := termailnator-app
 REGION  := us-east4
 SERVICE := email-summarizer
 IMAGE   := $(REGION)-docker.pkg.dev/$(PROJECT)/email-summarizer/app
+# Interpreter with requirements.txt installed (PyCharm's). Override: make login PYTHON=...
+PYTHON  ?= $(HOME)/miniconda3/bin/python
 
-.PHONY: help build push deploy release update-token redeploy delete
+.PHONY: help login build push deploy release update-token redeploy delete
 
 help: ## Show this list
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-14s %s\n", $$1, $$2}'
+
+login: ## Browser Gmail login with secrets/credentials.json; overwrites secrets/token/token.json
+	PYTHONPATH=src $(PYTHON) -c "from email_annihilator.config import Settings; \
+	from email_annihilator.gmail import force_authenticate; \
+	s = Settings(); creds = force_authenticate(s.credentials_path); \
+	open(s.token_path, 'w').write(creds.to_json()); print('Wrote', s.token_path)"
 
 build: ## Build the image locally (not used by deploy)
 	docker build -t $(SERVICE) .

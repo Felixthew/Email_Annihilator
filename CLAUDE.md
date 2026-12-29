@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A personal Gmail summarizer running as a FastAPI service on Google Cloud (GCP project `termailnator-app`; the old `email-endeavor` project has billing disabled). It reads recent INBOX mail, summarizes it with Gemini (`gemini-2.5-flash`), and emails an HTML digest to a hardcoded address. There are two triggers: a daily scheduled run, and an on-demand run when an email lands under a custom Gmail trigger label.
+A personal Gmail summarizer running as a FastAPI service on Google Cloud (GCP project `termailnator-app`; the old `email-endeavor` project has billing disabled). It reads recent mail under the `Settings.summary_label` Gmail label (`forwarded-inbox`, where Gmail filters put auto-forwarded mail; the account's own mail stays in INBOX and is not summarized), summarizes it with Gemini (`gemini-2.5-flash`), and emails an HTML digest to a hardcoded address. There are two triggers: a daily scheduled run, and an on-demand run when an email lands under a custom Gmail trigger label.
 
 ## Commands
 
@@ -20,7 +20,7 @@ make help                                          # manual deploy targets (rele
 
 Code lives in `src/email_annihilator/`; `pyproject.toml` reads dependencies from `requirements.txt`. The Dockerfile does not install the package and still uses `--app-dir src`. Run everything from the repo root. All file paths (`secrets/...`, `prompts/...`) are relative.
 
-Deployment settings (paths, label, topic, recipient, Gemini model, prompt) live in `config.Settings`. `main.py` is the only place that builds `Settings` and the clients (`GmailClient`, `GeminiClient`, `HistoryStore`), per request; everything else receives them as arguments. Only the client modules import vendor SDKs; `summary.py` imports no `google.*`.
+Deployment settings (paths, trigger and summary labels, topic, recipient, Gemini model, prompt) live in `config.Settings`. `main.py` is the only place that builds `Settings` and the clients (`GmailClient`, `GeminiClient`, `HistoryStore`), per request; everything else receives them as arguments. Only the client modules import vendor SDKs; `summary.py` imports no `google.*`.
 
 ## Architecture
 
