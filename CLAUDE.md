@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A personal Gmail summarizer running as a FastAPI service on Google Cloud (GCP project `termailnator-app`; the old `email-endeavor` project has billing disabled). It reads recent mail under the `Settings.summary_label` Gmail label (`forwarded-inbox`, where Gmail filters put auto-forwarded mail; the account's own mail stays in INBOX and is not summarized), summarizes it with Gemini (`gemini-2.5-flash`), and emails an HTML digest to a hardcoded address. There are two triggers: a daily scheduled run, and an on-demand run when an email lands under a custom Gmail trigger label.
+A personal Gmail summarizer running as a FastAPI service on Google Cloud (GCP project `termailnator-app`; the old `email-endeavor` project has billing disabled). It reads recent mail under the `Settings.summary_label` Gmail label (`forwarded-inbox`, where Gmail filters put auto-forwarded mail; the account's own mail stays in INBOX and is not summarized), summarizes it with Gemini (`Settings.gemini_model`), and emails an HTML digest to a hardcoded address. There are two triggers: a daily scheduled run, and an on-demand run when an email lands under a custom Gmail trigger label.
 
 ## Commands
 

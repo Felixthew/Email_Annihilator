@@ -28,8 +28,8 @@ deploy: ## Deploy the last pushed image to Cloud Run, with secrets mounted as fi
 	  --project $(PROJECT) \
 	  --image $(IMAGE) \
 	  --region $(REGION) \
-	  --update-secrets /app/secrets/token/token.json=GMAIL_TOKEN:latest \
-	  --update-secrets /app/secrets/gemini_api_key/gemini_api_key.txt=GEMINI_API_KEY:latest \
+	  --service-account $(SERVICE)@$(PROJECT).iam.gserviceaccount.com \
+	  --set-secrets /app/secrets/token/token.json=GMAIL_TOKEN:latest,/app/secrets/gemini_api_key/gemini_api_key.txt=GEMINI_API_KEY:latest \
 	  --allow-unauthenticated
 
 release: push deploy ## push + deploy: ship the current code

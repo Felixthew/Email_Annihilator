@@ -17,5 +17,5 @@ class Settings:
 
     # Gemini
     gemini_key_path: str = "secrets/gemini_api_key/gemini_api_key.txt"
-    gemini_model: str = "gemini-flash-latest"
+    gemini_model: str = "gemini-3.8-flash"  # explicit name: "-latest" aliases only exist on v1beta
     prompt_path: str = "prompts/v2.txt"
