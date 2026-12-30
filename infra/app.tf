@@ -19,3 +19,25 @@ resource "google_project_iam_member" "app_firestore" {
   role    = "roles/datastore.user"
   member  = "serviceAccount:${google_service_account.app.email}"
 }
+
+data "google_cloud_run_v2_service" "app" {
+  name     = "email-summarizer"
+  location = var.region
+}
+
+resource "google_cloud_scheduler_job" "daily_summary" {
+  name      = "daily-summary"
+  region    = var.region
+  schedule  = "0 8 * * *"
+  time_zone = "America/New_York"
+
+  # Cloud Run's 5 min cap.
+  attempt_deadline = "300s"
+
+  http_target {
+    http_method = "POST"
+    uri         = "${data.google_cloud_run_v2_service.app.uri}/trigger/scheduled"
+  }
+
+  depends_on = [google_project_service.apis]
+}
